@@ -51,7 +51,7 @@
     <div class="ContactForm">
       <h1>Request a Quote</h1>
       <p>Tell us about your plumbing issue and <b>claim 10% off</b> with this form.</p>
-     <form action="https://api.web3forms.com/submit" method="POST" onsubmit="gtag_report_conversion();">
+     <form action="https://api.web3forms.com/submit" method="POST" onsubmit="gtag_report_form();">
         <input type="hidden" name="access_key" value="bc18e514-f834-4ddd-89d0-e5b6a4c4dfea">
         <input id="ContactName" type="name" name="Name" placeholder="Your First/Last Name*" required>
         <input id="ContactEmail" type="email" name="Email" placeholder="Email*" required>
@@ -139,13 +139,13 @@
         <div class="BotContactForm">
           <h1>Request a Quote</h1>
           <p>Tell us about your plumbing issue and <b>claim 10% off</b> with this form.</p>
-          <form action="https://api.web3forms.com/submit" method="POST" onsubmit="gtag_report_conversion();">
+          <form action="https://api.web3forms.com/submit" method="POST" onsubmit="gtag_report_form();">
             <input type="hidden" name="access_key" value="bc18e514-f834-4ddd-89d0-e5b6a4c4dfea">
             <input id="ContactName" type="name" name="Name" placeholder="Your First/Last Name*" required>
             <input id="ContactEmail" type="email" name="Email" placeholder="Email*" required>
             <input id="ContactPhone" type="tel" name="Telephone" placeholder="Phone Number*" required>
             <input id="ContactMessage" type="text" name="Message" placeholder="Message*" required>
-            <input id="Submission" type="submit" onsubmit="return gtag_report_conversion();" required>
+            <input id="Submission" type="submit" required>
           </form>
           
       </div>
@@ -166,6 +166,15 @@
 <!-- Event snippet for DrainCleaningButtonClick conversion page
 In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
 <script>
+// Quote form sent: counted on its own as DrainCleaningFormSubmit, apart from button clicks
+function gtag_report_form() {
+  gtag('event', 'conversion', {
+      'send_to': 'AW-696165012/dkF9CPrmqqMaEJTF-ssC',
+      'value': 1.0,
+      'currency': 'USD',
+      'transport_type': 'beacon'
+  });
+}
 function gtag_report_conversion(url) {
   var callback = function () {
     if (typeof(url) != 'undefined') {
